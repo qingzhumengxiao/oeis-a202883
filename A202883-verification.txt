@@ -1,0 +1,7 @@
+Lean (version 4.15.0, x86_64-w64-windows-gnu, commit 11651562caae, Release)
+Command: lean -t 0 A202883.lean
+SHA256(A202883.lean): 446718ABDFBD73D413AEF7B34D4E874E9C2EAD6D0EFA8AA3F315B8F2C02F9107
+Exit code: 0
+'A202883.recurrence' depends on axioms: [propext, Quot.sound]
+'A202883.initial' depends on axioms: [propext, Quot.sound]
+'A202883.generating_function_coefficients' depends on axioms: [propext, Quot.sound]
