@@ -1,0 +1,6 @@
+name = "two_column_boards"
+defaultTargets = ["BoardProofs"]
+
+[[lean_lib]]
+name = "BoardProofs"
+roots = ["A202883", "MinimalOrder"]

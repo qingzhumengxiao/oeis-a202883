@@ -1,0 +1,32 @@
+name: Verify the A202883 minimal-order theorem
+on:
+  push:
+    paths:
+      - 'minimality/**'
+      - '.github/workflows/a202883-minimality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        working-directory: minimality
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Compile both sources and audit the final theorem
+        working-directory: minimality
+        run: |
+          set -euo pipefail
+          lake build
+          printf '%s\n' 'import MinimalOrder' '#print axioms A202883.eventual_shift_independence' > KernelAudit.lean
+          lake env lean KernelAudit.lean | tee audit.log
+          grep -Fx "'A202883.eventual_shift_independence' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.log
